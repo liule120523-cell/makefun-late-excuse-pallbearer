@@ -35,6 +35,9 @@ def validate(line: str) -> str:
         raise ValueError("line must be 1 to 200 characters")
     if "\n" in line:
         raise ValueError("line must be one line")
+    # Clean spacing: the deadpan delivery has no stumble in it.
+    if "  " in line or line != line.strip():
+        raise ValueError("line must have clean spacing")
     # It opens as an apology, the way the excuse would actually be said.
     if not line.startswith("Sorry I'm late:"):
         raise ValueError("line must open with the apology")
